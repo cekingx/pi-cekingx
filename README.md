@@ -15,6 +15,12 @@ A pi extension that runs the AMem governance hook (`amem-hook.py`, the hook Clau
 
 The hook's context reaches the model as a hidden `amem` message or as a note appended to a tool's result. A `deny` blocks the tool call, and `systemMessage` shows up as a notification.
 
+## Commands
+
+| Command | Effect |
+|---|---|
+| `/exit` | Alias for pi's built-in `/quit` (`ctx.shutdown()`) |
+
 ## Install
 
 ```bash

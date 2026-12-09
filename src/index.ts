@@ -16,6 +16,7 @@ import { spawn } from "node:child_process";
 import { homedir } from "node:os";
 import { isAbsolute, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { registerExitAlias } from "./exit-alias.js";
 
 const HOOK =
   process.env.AMEM_HOOK_PATH ?? `${homedir()}/.claude/hooks/amem/amem-hook.py`;
@@ -105,6 +106,8 @@ function claudeInput(input: unknown, cwd: string): Record<string, unknown> {
 }
 
 export default function (pi: ExtensionAPI) {
+  registerExitAlias(pi);
+
   // Context the hook returned outside a turn, delivered on the next one.
   const pending: string[] = [];
   // Pre-tool warnings, appended to that call's result.
