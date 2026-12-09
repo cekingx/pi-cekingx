@@ -1,7 +1,7 @@
 {
   "name": "pi-cekingx",
-  "version": "1.0.0",
-  "description": "Pi extension routing LLM providers through Aperture",
+  "version": "2.0.0",
+  "description": "Pi extension bridging pi agent events to the AMem governance hook",
   "license": "ISC",
   "author": "cekingx",
   "type": "module",
@@ -16,8 +16,5 @@
   "devDependencies": {
     "@types/node": "^25.6.0",
     "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "@earendil-works/pi-ai": "^0.79.3"
   }
 }
