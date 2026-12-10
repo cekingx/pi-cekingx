@@ -31,4 +31,4 @@ To try it for a single run: `pi -e ./src/index.ts`.
 
 Requirements: `python3`, plus the hook at `~/.claude/hooks/amem/amem-hook.py`. You can override the hook path with `AMEM_HOOK_PATH` and the interpreter with `AMEM_HOOK_PYTHON`. For gate tool calls to reach the hook, set `"exposure": "direct"` on the `amem` server in `~/.pi/agent/mcp.json`.
 
-The hook accepts only `--client claude|codex`, so this bridge identifies itself as `claude`.
+The hook accepts `--client claude|codex|pi`, and this bridge identifies itself as `pi` (agent kind `pi`, client kind `pi`), so AMem resolves pi's own identity rather than Claude Code's. The hook's `WIRE_KINDS` must map `pi` → `("pi", "pi")`; the hook also has to list `pi` in its `--client` choices.
