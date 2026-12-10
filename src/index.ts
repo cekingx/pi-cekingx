@@ -9,7 +9,8 @@
 //   decision: "block" (Stop)              → one continuation turn
 //   systemMessage                         → UI notification
 //
-// The hook only accepts `--client claude|codex`; pi poses as `claude`.
+// The hook accepts `--client claude|codex|pi`; pi identifies as `codex` because
+// the installed dispatcher has no `pi` wire kind (see fso-amem WIRE_KINDS).
 // Every failure is swallowed: like the hook itself, the bridge fails open.
 
 import { spawn } from "node:child_process";
@@ -21,7 +22,7 @@ import { registerExitAlias } from "./exit-alias.js";
 const HOOK =
   process.env.AMEM_HOOK_PATH ?? `${homedir()}/.claude/hooks/amem/amem-hook.py`;
 const PYTHON = process.env.AMEM_HOOK_PYTHON ?? "python3";
-const CLIENT = "claude";
+const CLIENT = "codex";
 const TIMEOUT_MS = 5_000;
 const SESSION_START_TIMEOUT_MS = 30_000;
 
